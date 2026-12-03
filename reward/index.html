@@ -16,6 +16,11 @@
     }
     .pdpa-scroll::-webkit-scrollbar { width: 5px; }
     .pdpa-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate { animation: modalPop 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="min-h-screen py-6 px-3 sm:px-4 flex items-center justify-center text-slate-800">
@@ -140,13 +145,11 @@
           <span class="text-xs font-medium text-slate-500">ฮอนด้ามะลิวัลย์</span>
         </div>
 
-        <!-- รางวัล -->
         <div>
           <p class="text-xs text-slate-500">รางวัลที่ได้รับ</p>
           <p id="confirmedPrize" class="font-bold text-[#0A3666] text-lg sm:text-xl mt-0.5 leading-snug"></p>
         </div>
 
-        <!-- ข้อมูลผู้รับสิทธิ์แบบเด่นชัด -->
         <div class="space-y-2 pt-1">
           <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm">
             <p class="text-[11px] text-slate-400">ชื่อผู้รับสิทธิ์</p>
@@ -164,7 +167,6 @@
           </div>
         </div>
 
-        <!-- Barcode -->
         <div class="pt-2 border-t border-slate-200/80 text-center">
           <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Reward ID Verification</p>
           <div class="bg-white rounded-xl border border-slate-200/80 py-2 px-3 inline-flex flex-col items-center">
@@ -190,6 +192,28 @@
     </div>
   </div>
 
+  <!-- Custom Alert Modal -->
+  <div id="alertModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="modal-animate w-full max-w-sm bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden text-center">
+      <div class="h-1.5 w-full bg-gradient-to-r from-[#0A3666] via-[#1D5B9B] to-[#CC0000]"></div>
+      <div class="p-6 space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-amber-50 border-4 border-amber-100 text-amber-500 flex items-center justify-center">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="alertTitle" class="text-lg font-bold text-[#0A3666]">ไม่สามารถทำรายการได้</h3>
+          <p id="alertMessage" class="text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+        <button type="button" onclick="closeAlertModal()"
+          class="w-full py-3 rounded-xl font-semibold text-sm text-white bg-[#0A3666] hover:bg-[#08294D] active:scale-[0.98] shadow-md shadow-[#0A3666]/20 transition">
+          รับทราบ
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyt5robdwyY4NyqUmlaPL68_Xc7iK63lExQwCc-7sO_j16MNbogpoRuCz2C-Lktalk4lQ/exec";
     const STORAGE_KEY = "hm_reward_voucher_v1";
@@ -204,8 +228,21 @@
     const form = document.getElementById("rewardForm");
     const submitBtn = document.getElementById("submitBtn");
     const successBox = document.getElementById("successBox");
+    const alertModal = document.getElementById("alertModal");
+    const alertTitle = document.getElementById("alertTitle");
+    const alertMessage = document.getElementById("alertMessage");
 
     let currentRewardId = "HM-VERIFIED";
+
+    function showAlertModal(title, message) {
+      alertTitle.textContent = title;
+      alertMessage.textContent = message;
+      alertModal.classList.remove("hidden");
+    }
+
+    function closeAlertModal() {
+      alertModal.classList.add("hidden");
+    }
 
     function showVoucher(data) {
       currentRewardId = data.rewardId || "HM-VERIFIED";
@@ -230,7 +267,6 @@
       successBox.classList.remove("hidden");
     }
 
-    // ตรวจสอบว่าเครื่องนี้เคยรับสิทธิ์ไปแล้วหรือยัง
     const savedVoucher = localStorage.getItem(STORAGE_KEY);
     if (savedVoucher) {
       try { showVoucher(JSON.parse(savedVoucher)); } catch (e) {}
@@ -309,11 +345,11 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(voucherData));
           showVoucher(voucherData);
         } else {
-          alert(result.message || "ไม่สามารถบันทึกข้อมูลได้");
+          showAlertModal("ไม่สามารถลงทะเบียนรับรางวัลได้", result.message || "เกิดข้อผิดพลาดในการบันทึกข้อมูล");
           updateSubmitState();
         }
       } catch (err) {
-        alert("ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง");
+        showAlertModal("เชื่อมต่อระบบไม่สำเร็จ", "กรุณาตรวจสอบสัญญาณอินเทอร์เน็ตแล้วลองใหม่อีกครั้งครับ");
         updateSubmitState();
       } finally {
         submitBtn.textContent = "ยอมรับและยืนยันการรับรางวัล →";
@@ -333,7 +369,7 @@
         pdf.addImage(canvas.toDataURL("image/png"), "PNG", 10, 10, imgW, imgH);
         pdf.save(`Voucher-${currentRewardId}.pdf`);
       } catch (err) {
-        alert("ไม่สามารถสร้างไฟล์ PDF ได้ กรุณาลองบันทึกภาพหน้าจอแทนครับ");
+        showAlertModal("ไม่สามารถสร้างไฟล์ PDF ได้", "กรุณาบันทึกภาพหน้าจอ (Screenshot) แทนเพื่อเก็บไว้แสดงสิทธิ์ครับ");
       } finally {
         btn.disabled = false;
         btn.textContent = "⬇ ดาวน์โหลด E-Voucher (PDF)";
