@@ -8,130 +8,199 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Prompt', sans-serif; }
+    .pdpa-scroll::-webkit-scrollbar { width: 6px; }
+    .pdpa-scroll::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 8px; }
+    .pdpa-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
   </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="bg-[#F4F7FA] min-h-screen py-6 px-4 flex items-center justify-center">
 
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg overflow-hidden">
-    <!-- Header -->
-    <div class="bg-[#CC0000] text-white px-6 py-6 text-center">
-      <p class="text-xs uppercase tracking-widest opacity-90">Honda Maliwan</p>
-      <h1 class="text-xl font-semibold mt-1">ลงทะเบียนเข้าร่วมกิจกรรม</h1>
-      <p class="text-xs opacity-90 mt-1">กรุณากรอกข้อมูลของท่านให้ครบถ้วน</p>
+  <div class="w-full max-w-xl bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <!-- Top Header -->
+    <div class="px-6 pt-6 pb-5 border-b border-slate-100">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-[#0A3666] text-white flex items-center justify-center font-bold text-sm tracking-tight">
+            HM
+          </div>
+          <div class="leading-tight">
+            <p class="text-sm font-bold text-[#0A3666]">HONDA MALIWAN</p>
+            <p class="text-[11px] text-slate-500">Autocorp Group (ACG)</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+          ★ PDPA Compliant
+        </span>
+      </div>
+
+      <h1 class="text-xl sm:text-2xl font-bold text-[#0A3666]">แบบฟอร์มลงทะเบียนเข้าร่วมกิจกรรม</h1>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span>
+        บริษัท ฮอนด้ามะลิวัลย์ จำกัด ในเครือบริษัท ออโตคอร์ป โฮลดิ้ง จำกัด (มหาชน)
+      </p>
     </div>
 
-    <!-- Form -->
-    <form id="registerForm" class="p-6 space-y-5">
-      <!-- ชื่อ-สกุล -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1.5">
-          ชื่อ-สกุล <span class="text-red-600">*</span>
-        </label>
-        <input
-          type="text"
-          name="fullName"
-          required
-          placeholder="กรอกชื่อและนามสกุล"
-          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#CC0000] focus:border-transparent text-sm"
-        />
-      </div>
+    <!-- Form Body -->
+    <form id="registerForm" class="p-6 space-y-6">
+      <!-- Box 1: ข้อมูลผู้ลงทะเบียน -->
+      <div class="bg-[#F4F8FB] border border-[#DCE6F0] rounded-xl p-5 space-y-5">
+        <!-- ชื่อ-สกุล -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0A3666] mb-1.5">
+            ชื่อ-สกุล <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            name="fullName"
+            required
+            placeholder="กรอกชื่อและนามสกุลของท่าน"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3666] focus:border-transparent text-sm"
+          />
+        </div>
 
-      <!-- ช่วงอายุ -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-2">
-          ช่วงอายุ <span class="text-red-600">*</span>
-        </label>
-        <div class="grid grid-cols-2 gap-2.5">
-          <label class="cursor-pointer">
-            <input type="radio" name="ageRange" value="ต่ำกว่า 20 ปี" required class="peer sr-only" />
-            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              ต่ำกว่า 20 ปี
-            </div>
+        <!-- ช่วงอายุ -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0A3666] mb-2">
+            ช่วงอายุ <span class="text-red-500">*</span>
           </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="ageRange" value="20 - 29 ปี" class="peer sr-only" />
-            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              20 - 29 ปี
-            </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <label class="cursor-pointer">
+              <input type="radio" name="ageRange" value="ต่ำกว่า 20 ปี" required class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                ต่ำกว่า 20 ปี
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="ageRange" value="20 - 29 ปี" class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                20 - 29 ปี
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="ageRange" value="30 - 39 ปี" class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                30 - 39 ปี
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="ageRange" value="40 - 49 ปี" class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                40 - 49 ปี
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="ageRange" value="50 - 59 ปี" class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                50 - 59 ปี
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="ageRange" value="60 ปีขึ้นไป" class="peer sr-only" />
+              <div class="text-center py-2.5 px-3 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                60 ปีขึ้นไป
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- รู้จักหรือเคยเข้ารับบริการ -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0A3666] mb-2">
+            ท่านรู้จักหรือเคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์หรือไม่ <span class="text-red-500">*</span>
           </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="ageRange" value="30 - 39 ปี" class="peer sr-only" />
-            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              30 - 39 ปี
-            </div>
-          </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="ageRange" value="40 - 49 ปี" class="peer sr-only" />
-            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              40 - 49 ปี
-            </div>
-          </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="ageRange" value="50 - 59 ปี" class="peer sr-only" />
-            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              50 - 59 ปี
-            </div>
-          </label>
-          <label class="cursor-pointer">
-            <input type="radio" name="ageRange" value="60 ปีขึ้นไป" class="peer sr-only" />
-            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              60 ปีขึ้นไป
-            </div>
-          </label>
+          <div class="space-y-2">
+            <label class="block cursor-pointer">
+              <input type="radio" name="familiarity" value="เคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์แล้ว" required class="peer sr-only" />
+              <div class="py-3 px-4 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                เคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์แล้ว
+              </div>
+            </label>
+            <label class="block cursor-pointer">
+              <input type="radio" name="familiarity" value="รู้จัก แต่ยังไม่เคยเข้ารับบริการ" class="peer sr-only" />
+              <div class="py-3 px-4 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                รู้จัก แต่ยังไม่เคยเข้ารับบริการ
+              </div>
+            </label>
+            <label class="block cursor-pointer">
+              <input type="radio" name="familiarity" value="ไม่เคยรู้จัก / เพิ่งรู้จักจากกิจกรรมนี้" class="peer sr-only" />
+              <div class="py-3 px-4 rounded-xl bg-white border border-slate-300 text-sm text-slate-700 peer-checked:border-[#0A3666] peer-checked:bg-[#0A3666] peer-checked:text-white peer-checked:font-medium transition">
+                ไม่เคยรู้จัก / เพิ่งรู้จักจากกิจกรรมนี้
+              </div>
+            </label>
+          </div>
         </div>
       </div>
 
-      <!-- รู้จักหรือเคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์หรือไม่ -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-2">
-          ท่านรู้จักหรือเคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์หรือไม่ <span class="text-red-600">*</span>
-        </label>
-        <div class="space-y-2.5">
-          <label class="block cursor-pointer">
-            <input type="radio" name="familiarity" value="เคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์แล้ว" required class="peer sr-only" />
-            <div class="py-3 px-4 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              เคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์แล้ว
-            </div>
-          </label>
-          <label class="block cursor-pointer">
-            <input type="radio" name="familiarity" value="รู้จัก แต่ยังไม่เคยเข้ารับบริการ" class="peer sr-only" />
-            <div class="py-3 px-4 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              รู้จัก แต่ยังไม่เคยเข้ารับบริการ
-            </div>
-          </label>
-          <label class="block cursor-pointer">
-            <input type="radio" name="familiarity" value="ไม่เคยรู้จัก / เพิ่งรู้จักจากกิจกรรมนี้" class="peer sr-only" />
-            <div class="py-3 px-4 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
-              ไม่เคยรู้จัก / เพิ่งรู้จักจากกิจกรรมนี้
-            </div>
-          </label>
+      <!-- Box 2: PDPA Notice -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2 text-[#0A3666] font-semibold text-sm">
+          <span>📄</span>
+          <h2>นโยบายและหนังสือแจ้งความยินยอม (PDPA Notice)</h2>
         </div>
+
+        <div class="pdpa-scroll max-h-44 overflow-y-auto bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2.5">
+          <p class="font-semibold text-[#0A3666]">ประกาศความเป็นส่วนตัวสำหรับการลงทะเบียนเข้าร่วมกิจกรรม (Privacy Notice)</p>
+          <p>
+            บริษัท ฮอนด้ามะลิวัลย์ จำกัด และบริษัท ออโตคอร์ป โฮลดิ้ง จำกัด (มหาชน) (ต่อไปนี้เรียกว่า “บริษัท”) จะเก็บรวบรวม ใช้ และประมวลผลข้อมูลส่วนบุคคลของท่านที่เข้าร่วมกิจกรรม เพื่อวัตถุประสงค์และภายใต้เงื่อนไขที่ระบุไว้ในประกาศฉบับนี้ โดยดำเนินการตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และกฎหมายที่เกี่ยวข้อง
+          </p>
+          <p class="font-semibold text-[#0A3666]">1. วัตถุประสงค์ในการประมวลผลข้อมูลส่วนบุคคล</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>เพื่อยืนยันการลงทะเบียนและบันทึกสถิติผู้เข้าร่วมกิจกรรมของบริษัท</li>
+            <li>เพื่อวิเคราะห์และพัฒนาการจัดกิจกรรมและการให้บริการของศูนย์บริการฮอนด้ามะลิวัลย์ให้ดียิ่งขึ้น</li>
+            <li>เพื่อการสื่อสาร ประชาสัมพันธ์ข่าวสาร หรือสิทธิพิเศษที่เกี่ยวข้อง (เฉพาะกรณีได้รับความยินยอม)</li>
+          </ul>
+          <p class="font-semibold text-[#0A3666]">2. การเก็บรักษาและสิทธิของเจ้าของข้อมูล</p>
+          <p>
+            บริษัทจะเก็บรักษาข้อมูลของท่านด้วยมาตรการรักษาความปลอดภัยที่เหมาะสมตลอดระยะเวลาที่จำเป็นตามวัตถุประสงค์ ท่านมีสิทธิขอเข้าถึง แก้ไข ลบ หรือถอนความยินยอมได้ตลอดเวลาโดยติดต่อบริษัท
+          </p>
+        </div>
+
+        <!-- Checkbox ยินยอม -->
+        <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-[#0A3666] transition">
+          <input
+            type="checkbox"
+            id="pdpaConsent"
+            required
+            class="mt-0.5 w-5 h-5 rounded border-slate-300 text-[#0A3666] focus:ring-[#0A3666] cursor-pointer"
+          />
+          <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            ข้าพเจ้าได้อ่าน เข้าใจ และ <strong class="text-[#0A3666] underline">ยินยอม</strong> ให้บริษัท ฮอนด้ามะลิวัลย์ จำกัด และบริษัทในเครือ ออโตคอร์ป โฮลดิ้ง จำกัด (มหาชน) เก็บรวบรวม ใช้ และประมวลผลข้อมูลส่วนบุคคลตามวัตถุประสงค์ที่ระบุไว้ข้างต้น
+          </span>
+        </label>
       </div>
 
       <!-- Submit Button -->
       <button
         type="submit"
         id="submitBtn"
-        class="w-full bg-[#CC0000] hover:bg-[#a80000] text-white font-medium py-3.5 rounded-xl shadow transition disabled:opacity-60"
+        disabled
+        class="w-full py-3.5 rounded-xl font-medium text-sm sm:text-base text-white bg-slate-300 cursor-not-allowed transition"
       >
-        ส่งข้อมูลลงทะเบียน
+        ยอมรับและส่งข้อมูลลงทะเบียน →
       </button>
     </form>
 
     <!-- Success State -->
-    <div id="successBox" class="hidden p-8 text-center space-y-4">
-      <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">
+    <div id="successBox" class="hidden p-10 text-center space-y-4">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">
         ✓
       </div>
-      <h2 class="text-lg font-semibold text-gray-800">ลงทะเบียนสำเร็จ</h2>
-      <p class="text-sm text-gray-500">ขอบคุณที่ร่วมกิจกรรมกับฮอนด้ามะลิวัลย์ครับ</p>
+      <h2 class="text-lg font-bold text-[#0A3666]">ลงทะเบียนสำเร็จเรียบร้อย</h2>
+      <p class="text-sm text-slate-500">ขอบคุณที่ร่วมกิจกรรมกับฮอนด้ามะลิวัลย์ครับ</p>
       <button
         type="button"
         onclick="resetForm()"
-        class="mt-2 inline-block px-6 py-2.5 text-sm font-medium text-[#CC0000] border border-[#CC0000] rounded-xl hover:bg-red-50 transition"
+        class="mt-2 inline-block px-6 py-2.5 text-sm font-medium text-[#0A3666] border border-[#0A3666] rounded-xl hover:bg-slate-50 transition"
       >
         ลงทะเบียนเพิ่ม
       </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-[#F8FAFC] border-t border-slate-100 px-6 py-4 text-center">
+      <p class="text-xs text-slate-500">
+        Honda Maliwan | Autocorp Group (ACG) © สงวนลิขสิทธิ์ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562
+      </p>
     </div>
   </div>
 
@@ -139,11 +208,26 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyt5robdwyY4NyqUmlaPL68_Xc7iK63lExQwCc-7sO_j16MNbogpoRuCz2C-Lktalk4lQ/exec";
 
     const form = document.getElementById("registerForm");
+    const pdpaConsent = document.getElementById("pdpaConsent");
     const submitBtn = document.getElementById("submitBtn");
     const successBox = document.getElementById("successBox");
 
+    function updateSubmitState() {
+      if (pdpaConsent.checked) {
+        submitBtn.disabled = false;
+        submitBtn.className = "w-full py-3.5 rounded-xl font-medium text-sm sm:text-base text-white bg-[#0A3666] hover:bg-[#08294D] shadow-sm cursor-pointer transition";
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.className = "w-full py-3.5 rounded-xl font-medium text-sm sm:text-base text-white bg-slate-300 cursor-not-allowed transition";
+      }
+    }
+
+    pdpaConsent.addEventListener("change", updateSubmitState);
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!pdpaConsent.checked) return;
+
       submitBtn.disabled = true;
       submitBtn.textContent = "กำลังบันทึกข้อมูล...";
 
@@ -152,7 +236,8 @@
         formType: "register",
         fullName: formData.get("fullName").trim(),
         ageRange: formData.get("ageRange"),
-        familiarity: formData.get("familiarity")
+        familiarity: formData.get("familiarity"),
+        pdpaConsent: "ยินยอม"
       };
 
       try {
@@ -167,17 +252,19 @@
           successBox.classList.remove("hidden");
         } else {
           alert("เกิดข้อผิดพลาด: " + (result.message || "ไม่สามารถบันทึกได้"));
+          updateSubmitState();
         }
       } catch (err) {
         alert("ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง");
+        updateSubmitState();
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "ส่งข้อมูลลงทะเบียน";
+        submitBtn.textContent = "ยอมรับและส่งข้อมูลลงทะเบียน →";
       }
     });
 
     function resetForm() {
       form.reset();
+      updateSubmitState();
       successBox.classList.add("hidden");
       form.classList.remove("hidden");
     }
