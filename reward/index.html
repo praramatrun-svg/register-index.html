@@ -6,7 +6,6 @@
   <title>ฟอร์มรับรางวัลจากกิจกรรม | ฮอนด้ามะลิวัลย์</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -31,7 +30,7 @@
     <!-- Header -->
     <div class="px-6 pt-5 pb-5 border-b border-slate-100">
       <div class="flex items-center justify-between gap-2 mb-3">
-        <img src="/logo.png" alt="Autocorp Group (ACG)" class="h-20 sm:h-24 -my-4 -ml-2 w-auto object-contain" />
+        <img id="headerLogo" src="/logo.png" alt="Autocorp Group (ACG)" class="h-20 sm:h-24 -my-4 -ml-2 w-auto object-contain" crossorigin="anonymous" />
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80 whitespace-nowrap">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           Reward & PDPA Compliant
@@ -130,7 +129,7 @@
       </button>
     </form>
 
-    <!-- Success State (E-Voucher + Logo + MALIWAN + Barcode Image + PDF) -->
+    <!-- Success State (E-Voucher) -->
     <div id="successBox" class="hidden p-5 sm:p-7 text-center space-y-5">
       <div class="w-14 h-14 bg-emerald-50 border-4 border-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
       <div>
@@ -138,54 +137,51 @@
         <p class="text-xs text-slate-500 mt-1">กรุณาดาวน์โหลด PDF หรือบันทึกภาพหน้าจอนี้ไว้เพื่อแสดงสิทธิ์ที่ศูนย์บริการ</p>
       </div>
 
-      <!-- E-Voucher Ticket (ส่วนที่จะถูก Export เป็น PDF) -->
-      <div id="voucherCard" class="rounded-2xl border-2 border-[#0A3666]/20 bg-white overflow-hidden shadow-md text-left">
-        <!-- แถบสีบนคูปอง -->
-        <div class="h-2 w-full bg-gradient-to-r from-[#0A3666] via-[#1D5B9B] to-[#CC0000]"></div>
+      <!-- E-Voucher Ticket Preview -->
+      <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-md text-left">
+        <div class="h-1.5 w-full bg-gradient-to-r from-[#0A3666] via-[#1D5B9B] to-[#CC0000]"></div>
 
-        <!-- หัวคูปอง: Logo + MALIWAN -->
+        <!-- หัวคูปอง -->
         <div class="px-5 py-3.5 bg-white border-b border-slate-100 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <img src="/logo.png" alt="Autocorp Group" class="h-14 -my-3 -ml-1 w-auto object-contain" crossorigin="anonymous" />
+            <img src="/logo.png" alt="Autocorp Group" class="h-14 -my-3 -ml-1 w-auto object-contain" />
             <div class="border-l border-slate-200 pl-2.5">
-              <p class="text-sm sm:text-base font-extrabold tracking-wider text-[#0A3666] leading-none">MALIWAN</p>
-              <p class="text-[10px] font-medium text-[#CC0000] tracking-wide mt-0.5">HONDA MALIWAN</p>
+              <p class="text-sm font-extrabold tracking-wider text-[#0A3666] leading-none">MALIWAN</p>
+              <p class="text-[10px] font-semibold text-[#CC0000] tracking-wide mt-0.5">HONDA MALIWAN</p>
             </div>
           </div>
-          <div class="text-right">
-            <span class="inline-block px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#0A3666] text-white">
-              E-VOUCHER
-            </span>
-          </div>
+          <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-[#0A3666] border border-blue-200">
+            E-VOUCHER
+          </span>
         </div>
 
         <!-- เนื้อหาคูปอง -->
-        <div class="p-5 bg-gradient-to-b from-[#F5F9FD] to-white space-y-3.5">
-          <!-- รางวัลที่ได้รับ -->
-          <div class="bg-[#0A3666] text-white rounded-xl p-4 shadow-sm">
+        <div class="p-5 bg-slate-50/60 space-y-3.5">
+          <!-- รางวัล -->
+          <div class="bg-gradient-to-r from-[#0A3666] to-[#154C87] text-white rounded-xl p-4 shadow-sm">
             <p class="text-[11px] text-blue-200 font-medium">สิทธิ์รางวัลที่ได้รับ</p>
-            <p id="confirmedPrize" class="font-bold text-lg sm:text-xl mt-0.5 leading-snug"></p>
+            <p id="confirmedPrize" class="font-bold text-lg sm:text-xl mt-1 leading-snug"></p>
           </div>
 
-          <!-- ข้อมูลผู้รับสิทธิ์แบบเด่นชัด -->
+          <!-- ข้อมูลผู้รับสิทธิ์ -->
           <div class="space-y-2">
-            <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+            <div class="bg-white border border-slate-200/90 rounded-xl px-4 py-2.5">
               <p class="text-[11px] text-slate-400">ชื่อผู้รับสิทธิ์</p>
               <p id="confirmedName" class="font-bold text-slate-900 text-base sm:text-lg mt-0.5"></p>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+              <div class="bg-white border border-slate-200/90 rounded-xl px-4 py-2.5">
                 <p class="text-[11px] text-slate-400">ทะเบียนรถ</p>
                 <p id="confirmedPlate" class="font-bold text-[#0A3666] text-base sm:text-lg mt-0.5"></p>
               </div>
-              <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+              <div class="bg-white border border-slate-200/90 rounded-xl px-4 py-2.5">
                 <p class="text-[11px] text-slate-400">เบอร์โทรศัพท์</p>
                 <p id="confirmedPhone" class="font-bold text-[#0A3666] text-base sm:text-lg mt-0.5"></p>
               </div>
             </div>
           </div>
 
-          <!-- Barcode Image Box (แก้ปัญหาหายใน PDF) -->
+          <!-- Barcode -->
           <div class="pt-3 border-t border-dashed border-slate-300 text-center">
             <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Reward ID Verification</p>
             <div class="bg-white rounded-xl border border-slate-200 py-3 px-4 inline-block">
@@ -254,7 +250,7 @@
     const alertTitle = document.getElementById("alertTitle");
     const alertMessage = document.getElementById("alertMessage");
 
-    let currentRewardId = "HM-VERIFIED";
+    let currentVoucherData = null;
 
     function showAlertModal(title, message) {
       alertTitle.textContent = title;
@@ -267,20 +263,20 @@
     }
 
     function showVoucher(data) {
-      currentRewardId = data.rewardId || "HM-VERIFIED";
+      currentVoucherData = data;
+      const rewardId = data.rewardId || "HM-VERIFIED";
       document.getElementById("confirmedPrize").textContent = data.prize;
       document.getElementById("confirmedName").textContent = data.fullName;
       document.getElementById("confirmedPlate").textContent = data.licensePlate;
       document.getElementById("confirmedPhone").textContent = data.phone;
-      document.getElementById("confirmedRewardId").textContent = currentRewardId;
+      document.getElementById("confirmedRewardId").textContent = rewardId;
 
-      // สร้างบาร์โค้ดลง canvas ชั่วคราวแล้วแปลงเป็นภาพ PNG เพื่อให้ html2canvas จับภาพลง PDF ได้ 100%
       const tempCanvas = document.createElement("canvas");
-      JsBarcode(tempCanvas, currentRewardId, {
+      JsBarcode(tempCanvas, rewardId, {
         format: "CODE128",
         lineColor: "#0A3666",
-        width: 2,
-        height: 48,
+        width: 2.2,
+        height: 55,
         displayValue: false,
         margin: 4
       });
@@ -379,27 +375,282 @@
       }
     });
 
+    // ฟังก์ชันช่วยวาดสี่เหลี่ยมมุมมนบน Canvas
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // วาด E-Voucher ความละเอียดสูงลง Canvas โดยตรง (คมชัด 100% ไม่เพี้ยน บาร์โค้ดไม่หาย)
     async function downloadVoucherPDF() {
+      if (!currentVoucherData) return;
       const btn = document.getElementById("downloadPdfBtn");
       btn.disabled = true;
       btn.textContent = "กำลังสร้างไฟล์ PDF...";
+
       try {
-        const canvas = await html2canvas(document.getElementById("voucherCard"), {
-          scale: 3,
-          backgroundColor: "#ffffff",
-          useCORS: true,
-          logging: false
+        await document.fonts.ready;
+
+        const W = 1000;
+        const H = 1280;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // พื้นหลังขาว
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, W, H);
+
+        // กรอบการ์ดหลัก
+        const pad = 40;
+        const cardW = W - pad * 2;
+        const cardH = H - pad * 2;
+        drawRoundRect(ctx, pad, pad, cardW, cardH, 32);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.stroke();
+
+        // แถบสี Gradient ด้านบน
+        ctx.save();
+        drawRoundRect(ctx, pad, pad, cardW, cardH, 32);
+        ctx.clip();
+
+        const topGrad = ctx.createLinearGradient(pad, 0, pad + cardW, 0);
+        topGrad.addColorStop(0, "#0A3666");
+        topGrad.addColorStop(0.65, "#1D5B9B");
+        topGrad.addColorStop(1, "#CC0000");
+        ctx.fillStyle = topGrad;
+        ctx.fillRect(pad, pad, cardW, 14);
+
+        // พื้นหลังส่วนหัวสีขาว
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(pad, pad + 14, cardW, 146);
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(pad, pad + 160);
+        ctx.lineTo(pad + cardW, pad + 160);
+        ctx.stroke();
+        ctx.restore();
+
+        // โลโก้ + MALIWAN
+        const logoImg = document.getElementById("headerLogo");
+        if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
+          const logoH = 110;
+          const logoW = (logoImg.naturalWidth / logoImg.naturalHeight) * logoH;
+          ctx.drawImage(logoImg, pad + 35, pad + 32, logoW, logoH);
+
+          // เส้นคั่นแนวตั้ง
+          const divX = pad + 35 + logoW + 18;
+          ctx.strokeStyle = "#CBD5E1";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(divX, pad + 56);
+          ctx.lineTo(divX, pad + 120);
+          ctx.stroke();
+
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0A3666";
+          ctx.font = "700 32px 'Prompt', sans-serif";
+          ctx.fillText("MALIWAN", divX + 20, pad + 75);
+
+          ctx.fillStyle = "#CC0000";
+          ctx.font = "600 18px 'Prompt', sans-serif";
+          ctx.fillText("HONDA MALIWAN", divX + 20, pad + 108);
+        } else {
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0A3666";
+          ctx.font = "700 34px 'Prompt', sans-serif";
+          ctx.fillText("HONDA MALIWAN", pad + 45, pad + 88);
+        }
+
+        // ป้าย E-VOUCHER มุมขวาบน (กึ่งกลางเป๊ะ)
+        const badgeW = 190;
+        const badgeH = 48;
+        const badgeX = pad + cardW - badgeW - 40;
+        const badgeY = pad + 64;
+        drawRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 24);
+        ctx.fillStyle = "#EFF6FF";
+        ctx.fill();
+        ctx.strokeStyle = "#BFDBFE";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0A3666";
+        ctx.font = "700 20px 'Prompt', sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("E-VOUCHER", badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
+
+        // กล่องรางวัลสีน้ำเงิน Gradient
+        const boxX = pad + 40;
+        const boxW = cardW - 80;
+        const prizeY = pad + 195;
+        const prizeH = 155;
+        const prizeGrad = ctx.createLinearGradient(boxX, prizeY, boxX + boxW, prizeY);
+        prizeGrad.addColorStop(0, "#0A3666");
+        prizeGrad.addColorStop(1, "#154C87");
+        drawRoundRect(ctx, boxX, prizeY, boxW, prizeH, 22);
+        ctx.fillStyle = prizeGrad;
+        ctx.fill();
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#BFDBFE";
+        ctx.font = "500 22px 'Prompt', sans-serif";
+        ctx.fillText("สิทธิ์รางวัลที่ได้รับ", boxX + 36, prizeY + 46);
+
+        ctx.fillStyle = "#FFFFFF";
+        const prizeText = currentVoucherData.prize || "";
+        ctx.font = prizeText.length > 35 ? "700 28px 'Prompt', sans-serif" : "700 36px 'Prompt', sans-serif";
+        ctx.fillText(prizeText, boxX + 36, prizeY + 102);
+
+        // กล่องชื่อผู้รับสิทธิ์
+        const nameY = prizeY + prizeH + 26;
+        const nameH = 115;
+        drawRoundRect(ctx, boxX, nameY, boxW, nameH, 20);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "500 20px 'Prompt', sans-serif";
+        ctx.fillText("ชื่อผู้รับสิทธิ์", boxX + 32, nameY + 34);
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "700 34px 'Prompt', sans-serif";
+        ctx.fillText(currentVoucherData.fullName || "-", boxX + 32, nameY + 78);
+
+        // กล่องทะเบียนรถ & เบอร์โทรศัพท์ (2 คอลัมน์)
+        const row2Y = nameY + nameH + 22;
+        const row2H = 115;
+        const halfW = (boxW - 22) / 2;
+
+        // ทะเบียนรถ
+        drawRoundRect(ctx, boxX, row2Y, halfW, row2H, 20);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.stroke();
+
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "500 20px 'Prompt', sans-serif";
+        ctx.fillText("ทะเบียนรถ", boxX + 32, row2Y + 34);
+        ctx.fillStyle = "#0A3666";
+        ctx.font = "700 32px 'Prompt', sans-serif";
+        ctx.fillText(currentVoucherData.licensePlate || "-", boxX + 32, row2Y + 78);
+
+        // เบอร์โทรศัพท์
+        const phoneX = boxX + halfW + 22;
+        drawRoundRect(ctx, phoneX, row2Y, halfW, row2H, 20);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.stroke();
+
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "500 20px 'Prompt', sans-serif";
+        ctx.fillText("เบอร์โทรศัพท์", phoneX + 32, row2Y + 34);
+        ctx.fillStyle = "#0A3666";
+        ctx.font = "700 32px 'Prompt', sans-serif";
+        ctx.fillText(currentVoucherData.phone || "-", phoneX + 32, row2Y + 78);
+
+        // เส้นประคั่นก่อนบาร์โค้ด
+        const dashY = row2Y + row2H + 42;
+        ctx.save();
+        ctx.setLineDash([10, 8]);
+        ctx.strokeStyle = "#CBD5E1";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(boxX, dashY);
+        ctx.lineTo(boxX + boxW, dashY);
+        ctx.stroke();
+        ctx.restore();
+
+        // หัวข้อ Reward ID Verification
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#94A3B8";
+        ctx.font = "600 18px 'Prompt', sans-serif";
+        ctx.fillText("REWARD ID VERIFICATION", W / 2, dashY + 38);
+
+        // กล่องบาร์โค้ดสีขาว
+        const bcBoxW = 540;
+        const bcBoxH = 190;
+        const bcBoxX = (W - bcBoxW) / 2;
+        const bcBoxY = dashY + 62;
+        drawRoundRect(ctx, bcBoxX, bcBoxY, bcBoxW, bcBoxH, 22);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fill();
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // วาดบาร์โค้ดลงบน Canvas โดยตรง (ติด 100%)
+        const rewardId = currentVoucherData.rewardId || "HM-VERIFIED";
+        const bcCanvas = document.createElement("canvas");
+        JsBarcode(bcCanvas, rewardId, {
+          format: "CODE128",
+          lineColor: "#0A3666",
+          width: 3,
+          height: 95,
+          displayValue: false,
+          margin: 0
         });
+        const drawBcW = Math.min(bcCanvas.width, bcBoxW - 60);
+        const drawBcH = (bcCanvas.height * drawBcW) / bcCanvas.width;
+        ctx.drawImage(bcCanvas, (W - drawBcW) / 2, bcBoxY + 26, drawBcW, drawBcH);
+
+        // รหัส Reward ID ใต้บาร์โค้ด
+        ctx.fillStyle = "#0A3666";
+        ctx.font = "700 30px 'Prompt', sans-serif";
+        ctx.fillText(rewardId, W / 2, bcBoxY + bcBoxH - 32);
+
+        // เงื่อนไขด้านล่าง
+        const termsY = bcBoxY + bcBoxH + 45;
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(boxX, termsY);
+        ctx.lineTo(boxX + boxW, termsY);
+        ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#0A3666";
+        ctx.font = "700 20px 'Prompt', sans-serif";
+        ctx.fillText("สถานที่รับสิทธิ์:", boxX, termsY + 38);
+        ctx.fillStyle = "#475569";
+        ctx.font = "400 20px 'Prompt', sans-serif";
+        ctx.fillText("ศูนย์ฮอนด้ามะลิวัลย์ สาขาสำนักงานใหญ่ (บ้านทุ่ม, ขอนแก่น)", boxX + 135, termsY + 38);
+
+        ctx.fillStyle = "#0A3666";
+        ctx.font = "700 20px 'Prompt', sans-serif";
+        ctx.fillText("ระยะเวลาใช้สิทธิ์:", boxX, termsY + 74);
+        ctx.fillStyle = "#475569";
+        ctx.font = "400 20px 'Prompt', sans-serif";
+        ctx.fillText("ตั้งแต่วันนี้ – 15 มกราคม 2570", boxX + 155, termsY + 74);
+
+        // สร้างไฟล์ PDF
         const { jsPDF } = window.jspdf;
-        const imgW = 140;
-        const imgH = (canvas.height * imgW) / canvas.width;
+        const pdfW = 140;
+        const pdfH = (H * pdfW) / W;
         const pdf = new jsPDF({
-          orientation: imgW > imgH ? "landscape" : "portrait",
+          orientation: "portrait",
           unit: "mm",
-          format: [imgW + 20, imgH + 20]
+          format: [pdfW, pdfH]
         });
-        pdf.addImage(canvas.toDataURL("image/png"), "PNG", 10, 10, imgW, imgH);
-        pdf.save(`Voucher-${currentRewardId}.pdf`);
+        pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, pdfW, pdfH);
+        pdf.save(`Voucher-${rewardId}.pdf`);
       } catch (err) {
         showAlertModal("ไม่สามารถสร้างไฟล์ PDF ได้", "กรุณาบันทึกภาพหน้าจอ (Screenshot) แทนเพื่อเก็บไว้แสดงสิทธิ์ครับ");
       } finally {
