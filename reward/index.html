@@ -130,53 +130,75 @@
       </button>
     </form>
 
-    <!-- Success State (E-Voucher + Barcode + PDF + Lock) -->
-    <div id="successBox" class="hidden p-6 sm:p-8 text-center space-y-5">
+    <!-- Success State (E-Voucher + Logo + MALIWAN + Barcode Image + PDF) -->
+    <div id="successBox" class="hidden p-5 sm:p-7 text-center space-y-5">
       <div class="w-14 h-14 bg-emerald-50 border-4 border-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
       <div>
         <h2 class="text-xl font-bold text-[#0A3666]">บันทึกการรับรางวัลเรียบร้อย</h2>
         <p class="text-xs text-slate-500 mt-1">กรุณาดาวน์โหลด PDF หรือบันทึกภาพหน้าจอนี้ไว้เพื่อแสดงสิทธิ์ที่ศูนย์บริการ</p>
       </div>
 
-      <!-- E-Voucher Ticket -->
-      <div id="voucherCard" class="rounded-2xl border-2 border-dashed border-[#0A3666]/40 bg-gradient-to-b from-[#F4F8FC] to-white p-5 text-left space-y-3.5">
-        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-700 bg-blue-100/80 px-2.5 py-0.5 rounded-full">E-Voucher สิทธิ์รางวัล</span>
-          <span class="text-xs font-medium text-slate-500">ฮอนด้ามะลิวัลย์</span>
-        </div>
+      <!-- E-Voucher Ticket (ส่วนที่จะถูก Export เป็น PDF) -->
+      <div id="voucherCard" class="rounded-2xl border-2 border-[#0A3666]/20 bg-white overflow-hidden shadow-md text-left">
+        <!-- แถบสีบนคูปอง -->
+        <div class="h-2 w-full bg-gradient-to-r from-[#0A3666] via-[#1D5B9B] to-[#CC0000]"></div>
 
-        <div>
-          <p class="text-xs text-slate-500">รางวัลที่ได้รับ</p>
-          <p id="confirmedPrize" class="font-bold text-[#0A3666] text-lg sm:text-xl mt-0.5 leading-snug"></p>
-        </div>
-
-        <div class="space-y-2 pt-1">
-          <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm">
-            <p class="text-[11px] text-slate-400">ชื่อผู้รับสิทธิ์</p>
-            <p id="confirmedName" class="font-bold text-slate-900 text-base sm:text-lg mt-0.5"></p>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm">
-              <p class="text-[11px] text-slate-400">ทะเบียนรถ</p>
-              <p id="confirmedPlate" class="font-bold text-[#0A3666] text-base sm:text-lg mt-0.5"></p>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 shadow-sm">
-              <p class="text-[11px] text-slate-400">เบอร์โทรศัพท์</p>
-              <p id="confirmedPhone" class="font-bold text-[#0A3666] text-base sm:text-lg mt-0.5"></p>
+        <!-- หัวคูปอง: Logo + MALIWAN -->
+        <div class="px-5 py-3.5 bg-white border-b border-slate-100 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <img src="/logo.png" alt="Autocorp Group" class="h-14 -my-3 -ml-1 w-auto object-contain" crossorigin="anonymous" />
+            <div class="border-l border-slate-200 pl-2.5">
+              <p class="text-sm sm:text-base font-extrabold tracking-wider text-[#0A3666] leading-none">MALIWAN</p>
+              <p class="text-[10px] font-medium text-[#CC0000] tracking-wide mt-0.5">HONDA MALIWAN</p>
             </div>
           </div>
-        </div>
-
-        <div class="pt-2 border-t border-slate-200/80 text-center">
-          <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Reward ID Verification</p>
-          <div class="bg-white rounded-xl border border-slate-200/80 py-2 px-3 inline-flex flex-col items-center">
-            <canvas id="barcode" class="max-w-full h-auto"></canvas>
+          <div class="text-right">
+            <span class="inline-block px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#0A3666] text-white">
+              E-VOUCHER
+            </span>
           </div>
         </div>
 
-        <div class="pt-2.5 border-t border-slate-200/80 text-[11px] text-slate-500 leading-relaxed">
-          <strong class="text-slate-700">สถานที่รับสิทธิ์:</strong> ศูนย์ฮอนด้ามะลิวัลย์ สาขาสำนักงานใหญ่ (บ้านทุ่ม, ขอนแก่น)<br />
-          <strong class="text-slate-700">ระยะเวลาใช้สิทธิ์:</strong> ตั้งแต่วันนี้ – 15 มกราคม 2570
+        <!-- เนื้อหาคูปอง -->
+        <div class="p-5 bg-gradient-to-b from-[#F5F9FD] to-white space-y-3.5">
+          <!-- รางวัลที่ได้รับ -->
+          <div class="bg-[#0A3666] text-white rounded-xl p-4 shadow-sm">
+            <p class="text-[11px] text-blue-200 font-medium">สิทธิ์รางวัลที่ได้รับ</p>
+            <p id="confirmedPrize" class="font-bold text-lg sm:text-xl mt-0.5 leading-snug"></p>
+          </div>
+
+          <!-- ข้อมูลผู้รับสิทธิ์แบบเด่นชัด -->
+          <div class="space-y-2">
+            <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+              <p class="text-[11px] text-slate-400">ชื่อผู้รับสิทธิ์</p>
+              <p id="confirmedName" class="font-bold text-slate-900 text-base sm:text-lg mt-0.5"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <p class="text-[11px] text-slate-400">ทะเบียนรถ</p>
+                <p id="confirmedPlate" class="font-bold text-[#0A3666] text-base sm:text-lg mt-0.5"></p>
+              </div>
+              <div class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5">
+                <p class="text-[11px] text-slate-400">เบอร์โทรศัพท์</p>
+                <p id="confirmedPhone" class="font-bold text-[#0A3666] text-base sm:text-lg mt-0.5"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barcode Image Box (แก้ปัญหาหายใน PDF) -->
+          <div class="pt-3 border-t border-dashed border-slate-300 text-center">
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Reward ID Verification</p>
+            <div class="bg-white rounded-xl border border-slate-200 py-3 px-4 inline-block">
+              <img id="barcodeImg" alt="Barcode" class="mx-auto max-w-full h-12 object-contain" />
+              <p id="confirmedRewardId" class="font-bold text-[#0A3666] text-sm tracking-widest mt-1.5"></p>
+            </div>
+          </div>
+
+          <!-- เงื่อนไข -->
+          <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-600 leading-relaxed">
+            <p><strong class="text-[#0A3666]">สถานที่รับสิทธิ์:</strong> ศูนย์ฮอนด้ามะลิวัลย์ สาขาสำนักงานใหญ่ (บ้านทุ่ม, ขอนแก่น)</p>
+            <p><strong class="text-[#0A3666]">ระยะเวลาใช้สิทธิ์:</strong> ตั้งแต่วันนี้ – 15 มกราคม 2570</p>
+          </div>
         </div>
       </div>
 
@@ -250,18 +272,19 @@
       document.getElementById("confirmedName").textContent = data.fullName;
       document.getElementById("confirmedPlate").textContent = data.licensePlate;
       document.getElementById("confirmedPhone").textContent = data.phone;
+      document.getElementById("confirmedRewardId").textContent = currentRewardId;
 
-      JsBarcode("#barcode", currentRewardId, {
+      // สร้างบาร์โค้ดลง canvas ชั่วคราวแล้วแปลงเป็นภาพ PNG เพื่อให้ html2canvas จับภาพลง PDF ได้ 100%
+      const tempCanvas = document.createElement("canvas");
+      JsBarcode(tempCanvas, currentRewardId, {
         format: "CODE128",
         lineColor: "#0A3666",
-        width: 1.8,
-        height: 44,
-        displayValue: true,
-        font: "Prompt",
-        fontSize: 13,
-        fontOptions: "bold",
+        width: 2,
+        height: 48,
+        displayValue: false,
         margin: 4
       });
+      document.getElementById("barcodeImg").src = tempCanvas.toDataURL("image/png");
 
       form.classList.add("hidden");
       successBox.classList.remove("hidden");
@@ -361,11 +384,20 @@
       btn.disabled = true;
       btn.textContent = "กำลังสร้างไฟล์ PDF...";
       try {
-        const canvas = await html2canvas(document.getElementById("voucherCard"), { scale: 3, backgroundColor: "#ffffff", useCORS: true });
+        const canvas = await html2canvas(document.getElementById("voucherCard"), {
+          scale: 3,
+          backgroundColor: "#ffffff",
+          useCORS: true,
+          logging: false
+        });
         const { jsPDF } = window.jspdf;
         const imgW = 140;
         const imgH = (canvas.height * imgW) / canvas.width;
-        const pdf = new jsPDF({ orientation: imgW > imgH ? "landscape" : "portrait", unit: "mm", format: [imgW + 20, imgH + 20] });
+        const pdf = new jsPDF({
+          orientation: imgW > imgH ? "landscape" : "portrait",
+          unit: "mm",
+          format: [imgW + 20, imgH + 20]
+        });
         pdf.addImage(canvas.toDataURL("image/png"), "PNG", 10, 10, imgW, imgH);
         pdf.save(`Voucher-${currentRewardId}.pdf`);
       } catch (err) {
