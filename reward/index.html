@@ -3,150 +3,237 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ลงทะเบียนรับรางวัลกิจกรรม | ฮอนด้ามะลิวัลย์</title>
+  <title>ฟอร์มรับรางวัลจากกิจกรรม | ฮอนด้ามะลิวัลย์</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body { font-family: 'Prompt', sans-serif; }
+    .pdpa-scroll::-webkit-scrollbar { width: 6px; }
+    .pdpa-scroll::-webkit-scrollbar-track { background: #F1F5F9; border-radius: 8px; }
+    .pdpa-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 8px; }
   </style>
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+<body class="bg-[#F4F7FA] min-h-screen py-6 px-4 flex items-center justify-center">
 
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg overflow-hidden">
-    <!-- Header -->
-    <div class="bg-[#CC0000] text-white px-6 py-6 text-center">
-      <p class="text-xs uppercase tracking-widest opacity-90">Honda Maliwan</p>
-      <h1 class="text-xl font-semibold mt-1">ฟอร์มรับรางวัลจากกิจกรรม</h1>
-      <p class="text-xs opacity-90 mt-1">กรอกข้อมูลเพื่อยืนยันการรับของรางวัล</p>
+  <div class="w-full max-w-xl bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <!-- Top Header -->
+    <div class="px-6 pt-6 pb-5 border-b border-slate-100">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-[#0A3666] text-white flex items-center justify-center font-bold text-sm tracking-tight">
+            HM
+          </div>
+          <div class="leading-tight">
+            <p class="text-sm font-bold text-[#0A3666]">HONDA MALIWAN</p>
+            <p class="text-[11px] text-slate-500">Autocorp Group (ACG)</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+          ★ PDPA Compliant
+        </span>
+      </div>
+
+      <h1 class="text-xl sm:text-2xl font-bold text-[#0A3666]">แบบฟอร์มรับรางวัลจากกิจกรรม</h1>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-blue-600 inline-block"></span>
+        บริษัท ฮอนด้ามะลิวัลย์ จำกัด ในเครือบริษัท ออโตคอร์ป โฮลดิ้ง จำกัด (มหาชน)
+      </p>
     </div>
 
-    <!-- Form -->
-    <form id="rewardForm" class="p-6 space-y-4">
-      <!-- ชื่อ-สกุล -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          ชื่อ-สกุล <span class="text-red-600">*</span>
-        </label>
-        <input
-          type="text"
-          name="fullName"
-          required
-          placeholder="กรอกชื่อและนามสกุล"
-          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#CC0000] text-sm"
-        />
-      </div>
+    <!-- Form Body -->
+    <form id="rewardForm" class="p-6 space-y-6">
+      <!-- Box 1: ข้อมูลผู้รับรางวัล -->
+      <div class="bg-[#F4F8FB] border border-[#DCE6F0] rounded-xl p-5 space-y-4">
+        <!-- ชื่อ-สกุล -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0A3666] mb-1">
+            ชื่อ-สกุล <span class="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            name="fullName"
+            required
+            placeholder="กรอกชื่อและนามสกุล"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3666] text-sm"
+          />
+        </div>
 
-      <!-- เบอร์โทร -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          เบอร์โทรศัพท์ <span class="text-red-600">*</span>
-        </label>
-        <input
-          type="tel"
-          name="phone"
-          required
-          maxlength="10"
-          pattern="[0-9]{9,10}"
-          inputmode="numeric"
-          placeholder="เช่น 0812345678"
-          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#CC0000] text-sm"
-        />
-      </div>
-
-      <!-- ทะเบียนรถ -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          ทะเบียนรถ <span class="text-red-600">*</span>
-        </label>
-        <input
-          type="text"
-          name="licensePlate"
-          required
-          placeholder="เช่น กข 1234 ขอนแก่น (ถ้าไม่มีใส่ -)"
-          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#CC0000] text-sm"
-        />
-      </div>
-
-      <!-- ดรอปดาวน์รางวัล -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          รางวัลที่ได้รับ <span class="text-red-600">*</span>
-        </label>
-        <select
-          name="prize"
-          required
-          class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#CC0000] text-sm"
-        >
-          <option value="" disabled selected>-- เลือกรางวัลที่ได้รับ --</option>
-          <!-- แก้ไขรายการรางวัลด้านล่างได้ตามจริง -->
-          <option value="รางวัลที่ 1 - บัตรกำนัลส่วนลดค่าบริการ">รางวัลที่ 1 - บัตรกำนัลส่วนลดค่าบริการ</option>
-          <option value="รางวัลที่ 2 - ร่มพรีเมียมฮอนด้ามะลิวัลย์">รางวัลที่ 2 - ร่มพรีเมียมฮอนด้ามะลิวัลย์</option>
-          <option value="รางวัลที่ 3 - กระเป๋าผ้า / แก้วเก็บความเย็น">รางวัลที่ 3 - กระเป๋าผ้า / แก้วเก็บความเย็น</option>
-          <option value="รางวัลปลอบใจ - ของที่ระลึกกิจกรรม">รางวัลปลอบใจ - ของที่ระลึกกิจกรรม</option>
-        </select>
-      </div>
-
-      <!-- คะแนนความพึงพอใจ -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-2">
-          คะแนนความพึงพอใจในกิจกรรมนี้ <span class="text-red-600">*</span>
-        </label>
-        <input type="hidden" name="rating" id="ratingInput" required />
-        <div class="bg-gray-50 rounded-xl py-3 px-4 border border-gray-200 text-center">
-          <div id="starContainer" class="flex justify-center gap-2 text-4xl select-none">
-            <button type="button" data-value="1" class="star-btn text-gray-300 transition hover:scale-110">★</button>
-            <button type="button" data-value="2" class="star-btn text-gray-300 transition hover:scale-110">★</button>
-            <button type="button" data-value="3" class="star-btn text-gray-300 transition hover:scale-110">★</button>
-            <button type="button" data-value="4" class="star-btn text-gray-300 transition hover:scale-110">★</button>
-            <button type="button" data-value="5" class="star-btn text-gray-300 transition hover:scale-110">★</button>
+        <!-- เบอร์โทร & ทะเบียนรถ -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-[#0A3666] mb-1">
+              เบอร์โทรศัพท์ <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="tel"
+              name="phone"
+              required
+              maxlength="10"
+              pattern="[0-9]{9,10}"
+              inputmode="numeric"
+              placeholder="เช่น 0812345678"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3666] text-sm"
+            />
           </div>
-          <p id="ratingText" class="text-xs text-gray-500 mt-1.5">แตะที่ดาวเพื่อให้คะแนน (1 - 5)</p>
+
+          <div>
+            <label class="block text-sm font-semibold text-[#0A3666] mb-1">
+              ทะเบียนรถ <span class="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              name="licensePlate"
+              required
+              placeholder="เช่น กข 1234 ขอนแก่น"
+              class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3666] text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- ดรอปดาวน์รางวัล -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0A3666] mb-1">
+            รางวัลที่ได้รับ <span class="text-red-500">*</span>
+          </label>
+          <select
+            name="prize"
+            id="prizeSelect"
+            required
+            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3666] text-sm"
+          >
+            <option value="" disabled selected>-- เลือกรางวัลที่ได้รับ --</option>
+            <option value="สิทธิ์ล้างรถฟรี">สิทธิ์ล้างรถฟรี</option>
+            <option value="คูปองส่วนลดท้ายบิล 100 บาท">คูปองส่วนลดท้ายบิล 100 บาท</option>
+            <option value="คูปองส่วนลดท้ายบิล 200 บาท">คูปองส่วนลดท้ายบิล 200 บาท</option>
+            <option value="คูปองส่วนลดเคลือบสี 10%">คูปองส่วนลดเคลือบสี 10%</option>
+            <option value="คูปองส่วนลดฟิล์มเซรามิก หรือ เคลือบเซรามิก 10%">คูปองส่วนลดฟิล์มเซรามิก หรือ เคลือบเซรามิก 10%</option>
+            <option value="ส่วนลดท้ายบิลมูลค่า 1,000 บาท">ส่วนลดท้ายบิลมูลค่า 1,000 บาท</option>
+          </select>
+
+          <!-- เงื่อนไขการใช้สิทธิ์ -->
+          <div class="mt-2.5 px-3.5 py-2.5 rounded-lg bg-blue-50/80 border border-blue-200/80 text-xs text-[#0A3666] leading-relaxed">
+            <span class="font-semibold">เงื่อนไขการใช้สิทธิ์:</span> เมื่อเข้ารับบริการที่ศูนย์ฮอนด้ามะลิวัลย์ สาขาสำนักงานใหญ่ (บ้านทุ่ม, ขอนแก่น) ตั้งแต่วันนี้ – 15 มกราคม 2570
+          </div>
+        </div>
+
+        <!-- คะแนนความพึงพอใจ -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0A3666] mb-2">
+            คะแนนความพึงพอใจในกิจกรรมนี้ <span class="text-red-500">*</span>
+          </label>
+          <input type="hidden" name="rating" id="ratingInput" required />
+          <div class="bg-white rounded-xl py-3 px-4 border border-slate-200 text-center">
+            <div id="starContainer" class="flex justify-center gap-2 text-4xl select-none">
+              <button type="button" data-value="1" class="star-btn text-slate-300 transition hover:scale-110">★</button>
+              <button type="button" data-value="2" class="star-btn text-slate-300 transition hover:scale-110">★</button>
+              <button type="button" data-value="3" class="star-btn text-slate-300 transition hover:scale-110">★</button>
+              <button type="button" data-value="4" class="star-btn text-slate-300 transition hover:scale-110">★</button>
+              <button type="button" data-value="5" class="star-btn text-slate-300 transition hover:scale-110">★</button>
+            </div>
+            <p id="ratingText" class="text-xs text-slate-500 mt-1.5">แตะที่ดาวเพื่อให้คะแนน (1 - 5)</p>
+          </div>
+        </div>
+
+        <!-- ข้อแนะนำ -->
+        <div>
+          <label class="block text-sm font-semibold text-[#0A3666] mb-1">
+            ข้อแนะนำเพิ่มเติม
+          </label>
+          <textarea
+            name="feedback"
+            rows="3"
+            placeholder="แชร์ความประทับใจหรือข้อเสนอแนะเพื่อพัฒนาในครั้งถัดไป"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0A3666] text-sm resize-none"
+          ></textarea>
         </div>
       </div>
 
-      <!-- ข้อแนะนำ -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">
-          ข้อแนะนำเพิ่มเติม
+      <!-- Box 2: PDPA Notice -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2 text-[#0A3666] font-semibold text-sm">
+          <span>📄</span>
+          <h2>นโยบายและหนังสือแจ้งความยินยอม (PDPA Notice)</h2>
+        </div>
+
+        <div class="pdpa-scroll max-h-44 overflow-y-auto bg-[#F8FAFC] border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2.5">
+          <p class="font-semibold text-[#0A3666]">ประกาศความเป็นส่วนตัวสำหรับการรับรางวัลและประเมินความพึงพอใจ (Privacy Notice)</p>
+          <p>
+            บริษัท ฮอนด้ามะลิวัลย์ จำกัด และบริษัท ออโตคอร์ป โฮลดิ้ง จำกัด (มหาชน) (ต่อไปนี้เรียกว่า “บริษัท”) จะเก็บรวบรวม ใช้ และประมวลผลข้อมูลส่วนบุคคลของท่าน (ได้แก่ ชื่อ-สกุล หมายเลขโทรศัพท์ และทะเบียนรถ) เพื่อวัตถุประสงค์และภายใต้เงื่อนไขที่ระบุไว้ในประกาศฉบับนี้ โดยดำเนินการตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 และกฎหมายที่เกี่ยวข้อง
+          </p>
+          <p class="font-semibold text-[#0A3666]">1. วัตถุประสงค์ในการประมวลผลข้อมูลส่วนบุคคล</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>เพื่อยืนยันตัวตน ตรวจสอบสิทธิ์ และบันทึกหลักฐานการส่งมอบของรางวัลจากกิจกรรม</li>
+            <li>เพื่อสำรวจความพึงพอใจและนำข้อเสนอแนะไปปรับปรุงการจัดกิจกรรมและการบริการของศูนย์บริการ</li>
+            <li>เพื่อการติดต่อประสานงานกรณีมีความจำเป็นเกี่ยวข้องกับการรับของรางวัล</li>
+          </ul>
+          <p class="font-semibold text-[#0A3666]">2. การเก็บรักษาและสิทธิของเจ้าของข้อมูล</p>
+          <p>
+            บริษัทจะเก็บรักษาข้อมูลของท่านด้วยมาตรการรักษาความปลอดภัยที่เหมาะสมตลอดระยะเวลาที่จำเป็นตามวัตถุประสงค์ ท่านมีสิทธิขอเข้าถึง แก้ไข ลบ หรือถอนความยินยอมได้ตลอดเวลาโดยติดต่อบริษัท
+          </p>
+        </div>
+
+        <!-- Checkbox ยินยอม -->
+        <label class="flex items-start gap-3 p-4 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-[#0A3666] transition">
+          <input
+            type="checkbox"
+            id="pdpaConsent"
+            required
+            class="mt-0.5 w-5 h-5 rounded border-slate-300 text-[#0A3666] focus:ring-[#0A3666] cursor-pointer"
+          />
+          <span class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            ข้าพเจ้าได้อ่าน เข้าใจ และ <strong class="text-[#0A3666] underline">ยินยอม</strong> ให้บริษัท ฮอนด้ามะลิวัลย์ จำกัด และบริษัทในเครือ ออโตคอร์ป โฮลดิ้ง จำกัด (มหาชน) เก็บรวบรวม ใช้ และประมวลผลข้อมูลส่วนบุคคลตามวัตถุประสงค์ที่ระบุไว้ข้างต้น
+          </span>
         </label>
-        <textarea
-          name="feedback"
-          rows="3"
-          placeholder="แชร์ความประทับใจหรือข้อเสนอแนะเพื่อพัฒนาในครั้งถัดไป"
-          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#CC0000] text-sm resize-none"
-        ></textarea>
       </div>
 
       <!-- Submit Button -->
       <button
         type="submit"
         id="submitBtn"
-        class="w-full bg-[#CC0000] hover:bg-[#a80000] text-white font-medium py-3.5 rounded-xl shadow transition disabled:opacity-60"
+        disabled
+        class="w-full py-3.5 rounded-xl font-medium text-sm sm:text-base text-white bg-slate-300 cursor-not-allowed transition"
       >
-        ยืนยันการรับรางวัล
+        ยอมรับและยืนยันการรับรางวัล →
       </button>
     </form>
 
     <!-- Success State -->
-    <div id="successBox" class="hidden p-8 text-center space-y-4">
-      <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">
+    <div id="successBox" class="hidden p-8 sm:p-10 text-center space-y-4">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">
         ✓
       </div>
-      <h2 class="text-lg font-semibold text-gray-800">บันทึกการรับรางวัลเรียบร้อย</h2>
-      <p class="text-sm text-gray-500">ขอแสดงความยินดีและขอบคุณที่ร่วมสนุกกับฮอนด้ามะลิวัลย์ครับ</p>
+      <h2 class="text-lg font-bold text-[#0A3666]">บันทึกการรับรางวัลเรียบร้อย</h2>
+
+      <!-- สรุปสิทธิ์ที่ได้รับ -->
+      <div class="bg-[#F4F8FB] border border-[#DCE6F0] rounded-xl p-4 text-sm space-y-1.5">
+        <p class="text-xs text-slate-500">รางวัลที่ท่านได้รับ</p>
+        <p id="confirmedPrize" class="font-bold text-[#0A3666] text-base"></p>
+        <p class="text-xs text-slate-600 pt-1 border-t border-slate-200/80">
+          ใช้สิทธิ์ได้ที่ ศูนย์ฮอนด้ามะลิวัลย์ สาขาสำนักงานใหญ่ (บ้านทุ่ม, ขอนแก่น)<br />
+          ตั้งแต่วันนี้ – 15 มกราคม 2570
+        </p>
+      </div>
+
+      <p class="text-xs text-slate-500">ขอแสดงความยินดีและขอบคุณที่ร่วมสนุกกับฮอนด้ามะลิวัลย์ครับ</p>
       <button
         type="button"
         onclick="resetForm()"
-        class="mt-2 inline-block px-6 py-2.5 text-sm font-medium text-[#CC0000] border border-[#CC0000] rounded-xl hover:bg-red-50 transition"
+        class="mt-2 inline-block px-6 py-2.5 text-sm font-medium text-[#0A3666] border border-[#0A3666] rounded-xl hover:bg-slate-50 transition"
       >
         กรอกรายการถัดไป
       </button>
     </div>
+
+    <!-- Footer -->
+    <div class="bg-[#F8FAFC] border-t border-slate-100 px-6 py-4 text-center">
+      <p class="text-xs text-slate-500">
+        Honda Maliwan | Autocorp Group (ACG) © สงวนลิขสิทธิ์ตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562
+      </p>
+    </div>
   </div>
 
   <script>
-    // นำ Web App URL จาก Google Apps Script มาวางที่นี่ (ใช้ URL เดียวกับฟอร์มลงทะเบียน)
-    const SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyt5robdwyY4NyqUmlaPL68_Xc7iK63lExQwCc-7sO_j16MNbogpoRuCz2C-Lktalk4lQ/exec";
 
     const ratingLabels = {
       1: "1 ดาว - ควรปรับปรุง",
@@ -159,6 +246,23 @@
     const starButtons = document.querySelectorAll(".star-btn");
     const ratingInput = document.getElementById("ratingInput");
     const ratingText = document.getElementById("ratingText");
+    const pdpaConsent = document.getElementById("pdpaConsent");
+    const form = document.getElementById("rewardForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const successBox = document.getElementById("successBox");
+    const confirmedPrize = document.getElementById("confirmedPrize");
+
+    function updateSubmitState() {
+      if (pdpaConsent.checked) {
+        submitBtn.disabled = false;
+        submitBtn.className = "w-full py-3.5 rounded-xl font-medium text-sm sm:text-base text-white bg-[#0A3666] hover:bg-[#08294D] shadow-sm cursor-pointer transition";
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.className = "w-full py-3.5 rounded-xl font-medium text-sm sm:text-base text-white bg-slate-300 cursor-not-allowed transition";
+      }
+    }
+
+    pdpaConsent.addEventListener("change", updateSubmitState);
 
     starButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -171,17 +275,15 @@
         starButtons.forEach((s) => {
           const sVal = Number(s.dataset.value);
           s.classList.toggle("text-amber-400", sVal <= val);
-          s.classList.toggle("text-gray-300", sVal > val);
+          s.classList.toggle("text-slate-300", sVal > val);
         });
       });
     });
 
-    const form = document.getElementById("rewardForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const successBox = document.getElementById("successBox");
-
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!pdpaConsent.checked) return;
+
       if (!ratingInput.value) {
         ratingText.textContent = "กรุณาให้คะแนนความพึงพอใจก่อนส่งข้อมูล";
         ratingText.classList.add("text-red-600", "font-medium");
@@ -192,14 +294,16 @@
       submitBtn.textContent = "กำลังบันทึกข้อมูล...";
 
       const formData = new FormData(form);
+      const selectedPrize = formData.get("prize");
       const payload = {
         formType: "reward",
         fullName: formData.get("fullName").trim(),
         phone: formData.get("phone").trim(),
         licensePlate: formData.get("licensePlate").trim(),
-        prize: formData.get("prize"),
+        prize: selectedPrize,
         rating: formData.get("rating"),
-        feedback: formData.get("feedback").trim()
+        feedback: formData.get("feedback").trim(),
+        pdpaConsent: "ยินยอม"
       };
 
       try {
@@ -210,16 +314,18 @@
         });
         const result = await res.json();
         if (result.status === "success") {
+          confirmedPrize.textContent = selectedPrize;
           form.classList.add("hidden");
           successBox.classList.remove("hidden");
         } else {
           alert("เกิดข้อผิดพลาด: " + (result.message || "ไม่สามารถบันทึกได้"));
+          updateSubmitState();
         }
       } catch (err) {
         alert("ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง");
+        updateSubmitState();
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "ยืนยันการรับรางวัล";
+        submitBtn.textContent = "ยอมรับและยืนยันการรับรางวัล →";
       }
     });
 
@@ -227,11 +333,12 @@
       form.reset();
       ratingInput.value = "";
       ratingText.textContent = "แตะที่ดาวเพื่อให้คะแนน (1 - 5)";
-      ratingText.className = "text-xs text-gray-500 mt-1.5";
+      ratingText.className = "text-xs text-slate-500 mt-1.5";
       starButtons.forEach((s) => {
         s.classList.remove("text-amber-400");
-        s.classList.add("text-gray-300");
+        s.classList.add("text-slate-300");
       });
+      updateSubmitState();
       successBox.classList.add("hidden");
       form.classList.remove("hidden");
     }
