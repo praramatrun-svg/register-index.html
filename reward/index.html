@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ฟอร์มรับรางวัลจากกิจกรรม | ฮอนด้ามะลิวัลย์</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
@@ -240,7 +241,7 @@
       </button>
     </form>
 
-    <!-- Success State (E-Voucher Card) -->
+    <!-- Success State (E-Voucher Card + Barcode) -->
     <div id="successBox" class="hidden p-6 sm:p-8 text-center space-y-5">
       <div class="w-14 h-14 bg-emerald-50 border-4 border-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl font-bold">
         ✓
@@ -272,6 +273,14 @@
           <div>
             <p class="text-slate-400">ทะเบียนรถ</p>
             <p id="confirmedPlate" class="font-medium text-slate-700 mt-0.5"></p>
+          </div>
+        </div>
+
+        <!-- Barcode Box -->
+        <div class="pt-3 border-t border-slate-200/80 text-center">
+          <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Reward ID Verification</p>
+          <div class="bg-white rounded-xl border border-slate-200/80 py-2 px-3 inline-flex flex-col items-center">
+            <svg id="barcode" class="max-w-full h-auto"></svg>
           </div>
         </div>
 
@@ -393,9 +402,23 @@
         });
         const result = await res.json();
         if (result.status === "success") {
+          const rewardId = result.rewardId || "HM-VERIFIED";
           confirmedPrize.textContent = selectedPrize;
           confirmedName.textContent = fullName;
           confirmedPlate.textContent = licensePlate;
+
+          JsBarcode("#barcode", rewardId, {
+            format: "CODE128",
+            lineColor: "#0A3666",
+            width: 1.8,
+            height: 44,
+            displayValue: true,
+            font: "Prompt",
+            fontSize: 13,
+            fontOptions: "bold",
+            margin: 4
+          });
+
           form.classList.add("hidden");
           successBox.classList.remove("hidden");
         } else {
