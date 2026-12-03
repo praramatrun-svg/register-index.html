@@ -29,9 +29,15 @@
 
     <!-- Header -->
     <div class="px-6 pt-5 pb-5 border-b border-slate-100">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <img id="headerLogo" src="/logo.png" alt="Autocorp Group (ACG)" class="h-20 sm:h-24 -my-4 -ml-2 w-auto object-contain" crossorigin="anonymous" />
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80 whitespace-nowrap">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <img
+          id="headerLogo"
+          src="/logo.png?v=2"
+          alt="Honda Maliwan"
+          class="h-7 sm:h-8 max-w-[150px] sm:max-w-[180px] w-auto object-contain"
+          crossorigin="anonymous"
+        />
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/80 whitespace-nowrap shrink-0">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           Reward & PDPA Compliant
         </span>
@@ -142,28 +148,24 @@
         <div class="h-1.5 w-full bg-gradient-to-r from-[#0A3666] via-[#1D5B9B] to-[#CC0000]"></div>
 
         <!-- หัวคูปอง -->
-        <div class="px-5 py-3.5 bg-white border-b border-slate-100 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <img src="/logo.png" alt="Autocorp Group" class="h-14 -my-3 -ml-1 w-auto object-contain" />
-            <div class="border-l border-slate-200 pl-2.5">
-              <p class="text-sm font-extrabold tracking-wider text-[#0A3666] leading-none">MALIWAN</p>
-              <p class="text-[10px] font-semibold text-[#CC0000] tracking-wide mt-0.5">HONDA MALIWAN</p>
-            </div>
-          </div>
-          <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-[#0A3666] border border-blue-200">
+        <div class="px-5 py-4 bg-white border-b border-slate-100 flex items-center justify-between gap-3">
+          <img
+            src="/logo.png?v=2"
+            alt="Honda Maliwan"
+            class="h-6 sm:h-7 max-w-[160px] w-auto object-contain"
+          />
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-blue-50 text-[#0A3666] border border-blue-200 whitespace-nowrap shrink-0">
             E-VOUCHER
           </span>
         </div>
 
         <!-- เนื้อหาคูปอง -->
         <div class="p-5 bg-slate-50/60 space-y-3.5">
-          <!-- รางวัล -->
           <div class="bg-gradient-to-r from-[#0A3666] to-[#154C87] text-white rounded-xl p-4 shadow-sm">
             <p class="text-[11px] text-blue-200 font-medium">สิทธิ์รางวัลที่ได้รับ</p>
             <p id="confirmedPrize" class="font-bold text-lg sm:text-xl mt-1 leading-snug"></p>
           </div>
 
-          <!-- ข้อมูลผู้รับสิทธิ์ -->
           <div class="space-y-2">
             <div class="bg-white border border-slate-200/90 rounded-xl px-4 py-2.5">
               <p class="text-[11px] text-slate-400">ชื่อผู้รับสิทธิ์</p>
@@ -181,7 +183,6 @@
             </div>
           </div>
 
-          <!-- Barcode -->
           <div class="pt-3 border-t border-dashed border-slate-300 text-center">
             <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-400 mb-2">Reward ID Verification</p>
             <div class="bg-white rounded-xl border border-slate-200 py-3 px-4 inline-block">
@@ -190,7 +191,6 @@
             </div>
           </div>
 
-          <!-- เงื่อนไข -->
           <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-600 leading-relaxed">
             <p><strong class="text-[#0A3666]">สถานที่รับสิทธิ์:</strong> ศูนย์ฮอนด้ามะลิวัลย์ สาขาสำนักงานใหญ่ (บ้านทุ่ม, ขอนแก่น)</p>
             <p><strong class="text-[#0A3666]">ระยะเวลาใช้สิทธิ์:</strong> ตั้งแต่วันนี้ – 15 มกราคม 2570</p>
@@ -375,7 +375,6 @@
       }
     });
 
-    // ฟังก์ชันช่วยวาดสี่เหลี่ยมมุมมนบน Canvas
     function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -386,7 +385,6 @@
       ctx.closePath();
     }
 
-    // วาด E-Voucher ความละเอียดสูงลง Canvas โดยตรง (คมชัด 100% ไม่เพี้ยน บาร์โค้ดไม่หาย)
     async function downloadVoucherPDF() {
       if (!currentVoucherData) return;
       const btn = document.getElementById("downloadPdfBtn");
@@ -403,11 +401,9 @@
         canvas.height = H;
         const ctx = canvas.getContext("2d");
 
-        // พื้นหลังขาว
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(0, 0, W, H);
 
-        // กรอบการ์ดหลัก
         const pad = 40;
         const cardW = W - pad * 2;
         const cardH = H - pad * 2;
@@ -418,7 +414,6 @@
         ctx.strokeStyle = "#CBD5E1";
         ctx.stroke();
 
-        // แถบสี Gradient ด้านบน
         ctx.save();
         drawRoundRect(ctx, pad, pad, cardW, cardH, 32);
         ctx.clip();
@@ -430,7 +425,6 @@
         ctx.fillStyle = topGrad;
         ctx.fillRect(pad, pad, cardW, 14);
 
-        // พื้นหลังส่วนหัวสีขาว
         ctx.fillStyle = "#FFFFFF";
         ctx.fillRect(pad, pad + 14, cardW, 146);
         ctx.strokeStyle = "#E2E8F0";
@@ -441,40 +435,26 @@
         ctx.stroke();
         ctx.restore();
 
-        // โลโก้ + MALIWAN
+        // โลโก้ MALIWAN (ปรับสัดส่วนพอดี ไม่ใหญ่เกิน)
         const logoImg = document.getElementById("headerLogo");
         if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
-          const logoH = 110;
-          const logoW = (logoImg.naturalWidth / logoImg.naturalHeight) * logoH;
-          ctx.drawImage(logoImg, pad + 35, pad + 32, logoW, logoH);
-
-          // เส้นคั่นแนวตั้ง
-          const divX = pad + 35 + logoW + 18;
-          ctx.strokeStyle = "#CBD5E1";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(divX, pad + 56);
-          ctx.lineTo(divX, pad + 120);
-          ctx.stroke();
-
-          ctx.textBaseline = "middle";
-          ctx.textAlign = "left";
-          ctx.fillStyle = "#0A3666";
-          ctx.font = "700 32px 'Prompt', sans-serif";
-          ctx.fillText("MALIWAN", divX + 20, pad + 75);
-
-          ctx.fillStyle = "#CC0000";
-          ctx.font = "600 18px 'Prompt', sans-serif";
-          ctx.fillText("HONDA MALIWAN", divX + 20, pad + 108);
+          let logoH = 52;
+          let logoW = (logoImg.naturalWidth / logoImg.naturalHeight) * logoH;
+          if (logoW > 340) {
+            logoW = 340;
+            logoH = (logoImg.naturalHeight / logoImg.naturalWidth) * logoW;
+          }
+          const logoY = pad + 14 + (146 - logoH) / 2;
+          ctx.drawImage(logoImg, pad + 40, logoY, logoW, logoH);
         } else {
           ctx.textBaseline = "middle";
           ctx.textAlign = "left";
           ctx.fillStyle = "#0A3666";
           ctx.font = "700 34px 'Prompt', sans-serif";
-          ctx.fillText("HONDA MALIWAN", pad + 45, pad + 88);
+          ctx.fillText("HONDA MALIWAN", pad + 40, pad + 88);
         }
 
-        // ป้าย E-VOUCHER มุมขวาบน (กึ่งกลางเป๊ะ)
+        // ป้าย E-VOUCHER มุมขวาบน
         const badgeW = 190;
         const badgeH = 48;
         const badgeX = pad + cardW - badgeW - 40;
@@ -492,7 +472,7 @@
         ctx.textBaseline = "middle";
         ctx.fillText("E-VOUCHER", badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
 
-        // กล่องรางวัลสีน้ำเงิน Gradient
+        // กล่องรางวัล
         const boxX = pad + 40;
         const boxW = cardW - 80;
         const prizeY = pad + 195;
@@ -532,12 +512,11 @@
         ctx.font = "700 34px 'Prompt', sans-serif";
         ctx.fillText(currentVoucherData.fullName || "-", boxX + 32, nameY + 78);
 
-        // กล่องทะเบียนรถ & เบอร์โทรศัพท์ (2 คอลัมน์)
+        // กล่องทะเบียนรถ & เบอร์โทรศัพท์
         const row2Y = nameY + nameH + 22;
         const row2H = 115;
         const halfW = (boxW - 22) / 2;
 
-        // ทะเบียนรถ
         drawRoundRect(ctx, boxX, row2Y, halfW, row2H, 20);
         ctx.fillStyle = "#FFFFFF";
         ctx.fill();
@@ -551,7 +530,6 @@
         ctx.font = "700 32px 'Prompt', sans-serif";
         ctx.fillText(currentVoucherData.licensePlate || "-", boxX + 32, row2Y + 78);
 
-        // เบอร์โทรศัพท์
         const phoneX = boxX + halfW + 22;
         drawRoundRect(ctx, phoneX, row2Y, halfW, row2H, 20);
         ctx.fillStyle = "#FFFFFF";
@@ -566,7 +544,7 @@
         ctx.font = "700 32px 'Prompt', sans-serif";
         ctx.fillText(currentVoucherData.phone || "-", phoneX + 32, row2Y + 78);
 
-        // เส้นประคั่นก่อนบาร์โค้ด
+        // เส้นประคั่น
         const dashY = row2Y + row2H + 42;
         ctx.save();
         ctx.setLineDash([10, 8]);
@@ -584,7 +562,7 @@
         ctx.font = "600 18px 'Prompt', sans-serif";
         ctx.fillText("REWARD ID VERIFICATION", W / 2, dashY + 38);
 
-        // กล่องบาร์โค้ดสีขาว
+        // กล่องบาร์โค้ด
         const bcBoxW = 540;
         const bcBoxH = 190;
         const bcBoxX = (W - bcBoxW) / 2;
@@ -596,7 +574,6 @@
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        // วาดบาร์โค้ดลงบน Canvas โดยตรง (ติด 100%)
         const rewardId = currentVoucherData.rewardId || "HM-VERIFIED";
         const bcCanvas = document.createElement("canvas");
         JsBarcode(bcCanvas, rewardId, {
@@ -611,7 +588,6 @@
         const drawBcH = (bcCanvas.height * drawBcW) / bcCanvas.width;
         ctx.drawImage(bcCanvas, (W - drawBcW) / 2, bcBoxY + 26, drawBcW, drawBcH);
 
-        // รหัส Reward ID ใต้บาร์โค้ด
         ctx.fillStyle = "#0A3666";
         ctx.font = "700 30px 'Prompt', sans-serif";
         ctx.fillText(rewardId, W / 2, bcBoxY + bcBoxH - 32);
@@ -640,7 +616,6 @@
         ctx.font = "400 20px 'Prompt', sans-serif";
         ctx.fillText("ตั้งแต่วันนี้ – 15 มกราคม 2570", boxX + 155, termsY + 74);
 
-        // สร้างไฟล์ PDF
         const { jsPDF } = window.jspdf;
         const pdfW = 140;
         const pdfH = (H * pdfW) / W;
