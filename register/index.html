@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ลงทะเบียนเข้าร่วมกิจกรรม | ฮอนด้ามะลิวัลย์</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="bg-[#CC0000] text-white px-6 py-6 text-center">
+      <p class="text-xs uppercase tracking-widest opacity-90">Honda Maliwan</p>
+      <h1 class="text-xl font-semibold mt-1">ลงทะเบียนเข้าร่วมกิจกรรม</h1>
+      <p class="text-xs opacity-90 mt-1">กรุณากรอกข้อมูลของท่านให้ครบถ้วน</p>
+    </div>
+
+    <!-- Form -->
+    <form id="registerForm" class="p-6 space-y-5">
+      <!-- ชื่อ-สกุล -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1.5">
+          ชื่อ-สกุล <span class="text-red-600">*</span>
+        </label>
+        <input
+          type="text"
+          name="fullName"
+          required
+          placeholder="กรอกชื่อและนามสกุล"
+          class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#CC0000] focus:border-transparent text-sm"
+        />
+      </div>
+
+      <!-- ช่วงอายุ -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          ช่วงอายุ <span class="text-red-600">*</span>
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="ageRange" value="ต่ำกว่า 20 ปี" required class="peer sr-only" />
+            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              ต่ำกว่า 20 ปี
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="ageRange" value="20 - 29 ปี" class="peer sr-only" />
+            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              20 - 29 ปี
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="ageRange" value="30 - 39 ปี" class="peer sr-only" />
+            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              30 - 39 ปี
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="ageRange" value="40 - 49 ปี" class="peer sr-only" />
+            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              40 - 49 ปี
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="ageRange" value="50 - 59 ปี" class="peer sr-only" />
+            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              50 - 59 ปี
+            </div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="ageRange" value="60 ปีขึ้นไป" class="peer sr-only" />
+            <div class="text-center py-2.5 px-3 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              60 ปีขึ้นไป
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- รู้จักหรือเคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์หรือไม่ -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          ท่านรู้จักหรือเคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์หรือไม่ <span class="text-red-600">*</span>
+        </label>
+        <div class="space-y-2.5">
+          <label class="block cursor-pointer">
+            <input type="radio" name="familiarity" value="เคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์แล้ว" required class="peer sr-only" />
+            <div class="py-3 px-4 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              เคยเข้ารับบริการที่ฮอนด้ามะลิวัลย์แล้ว
+            </div>
+          </label>
+          <label class="block cursor-pointer">
+            <input type="radio" name="familiarity" value="รู้จัก แต่ยังไม่เคยเข้ารับบริการ" class="peer sr-only" />
+            <div class="py-3 px-4 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              รู้จัก แต่ยังไม่เคยเข้ารับบริการ
+            </div>
+          </label>
+          <label class="block cursor-pointer">
+            <input type="radio" name="familiarity" value="ไม่เคยรู้จัก / เพิ่งรู้จักจากกิจกรรมนี้" class="peer sr-only" />
+            <div class="py-3 px-4 rounded-xl border border-gray-300 text-sm text-gray-700 peer-checked:border-[#CC0000] peer-checked:bg-red-50 peer-checked:text-[#CC0000] peer-checked:font-medium transition">
+              ไม่เคยรู้จัก / เพิ่งรู้จักจากกิจกรรมนี้
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <button
+        type="submit"
+        id="submitBtn"
+        class="w-full bg-[#CC0000] hover:bg-[#a80000] text-white font-medium py-3.5 rounded-xl shadow transition disabled:opacity-60"
+      >
+        ส่งข้อมูลลงทะเบียน
+      </button>
+    </form>
+
+    <!-- Success State -->
+    <div id="successBox" class="hidden p-8 text-center space-y-4">
+      <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-3xl font-bold">
+        ✓
+      </div>
+      <h2 class="text-lg font-semibold text-gray-800">ลงทะเบียนสำเร็จ</h2>
+      <p class="text-sm text-gray-500">ขอบคุณที่ร่วมกิจกรรมกับฮอนด้ามะลิวัลย์ครับ</p>
+      <button
+        type="button"
+        onclick="resetForm()"
+        class="mt-2 inline-block px-6 py-2.5 text-sm font-medium text-[#CC0000] border border-[#CC0000] rounded-xl hover:bg-red-50 transition"
+      >
+        ลงทะเบียนเพิ่ม
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyt5robdwyY4NyqUmlaPL68_Xc7iK63lExQwCc-7sO_j16MNbogpoRuCz2C-Lktalk4lQ/exec";
+
+    const form = document.getElementById("registerForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const successBox = document.getElementById("successBox");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "กำลังบันทึกข้อมูล...";
+
+      const formData = new FormData(form);
+      const payload = {
+        formType: "register",
+        fullName: formData.get("fullName").trim(),
+        ageRange: formData.get("ageRange"),
+        familiarity: formData.get("familiarity")
+      };
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          form.classList.add("hidden");
+          successBox.classList.remove("hidden");
+        } else {
+          alert("เกิดข้อผิดพลาด: " + (result.message || "ไม่สามารถบันทึกได้"));
+        }
+      } catch (err) {
+        alert("ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ส่งข้อมูลลงทะเบียน";
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      successBox.classList.add("hidden");
+      form.classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
